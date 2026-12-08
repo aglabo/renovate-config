@@ -36,16 +36,34 @@ jobs:
     name: Actionlint
     permissions:
       contents: read
+<<<<<<< HEAD
+    uses: aglabo/ci-platform/.github/workflows/ru-qa-actionlint.yml@v0.9.2
+||||||| parent of 8963f6d (merge (#47): chore(deps): bump aglabo/ci-platform/.github/workflows/ru-qa-actionlint.yml)
     uses: aglabo/ci-platform/.github/workflows/ru-qa-actionlint.yml@615596f3e335f51338fb76c360d3434a346f01d9 # v0.8.1
+=======
+    uses: aglabo/ci-platform/.github/workflows/ru-qa-actionlint.yml@15743791917d54af0fa216c2da9eaada0e771113 # v0.9.1
+>>>>>>> 8963f6d (merge (#47): chore(deps): bump aglabo/ci-platform/.github/workflows/ru-qa-actionlint.yml)
 
   ghalint:
     name: Ghalint
     permissions:
       contents: read
+<<<<<<< HEAD
+    uses: aglabo/ci-platform/.github/workflows/ru-qa-ghalint.yml@v0.9.2
+||||||| parent of 6bc7be0 (merge (#46): chore(deps): bump aglabo/ci-platform/.github/workflows/ru-qa-ghalint.yml)
     uses: aglabo/ci-platform/.github/workflows/ru-qa-ghalint.yml@615596f3e335f51338fb76c360d3434a346f01d9 # v0.8.1
+=======
+    uses: aglabo/ci-platform/.github/workflows/ru-qa-ghalint.yml@15743791917d54af0fa216c2da9eaada0e771113 # v0.9.1
+>>>>>>> 6bc7be0 (merge (#46): chore(deps): bump aglabo/ci-platform/.github/workflows/ru-qa-ghalint.yml)
 
   actions-lock:
     name: Actions Lock
     permissions:
       contents: read
+<<<<<<< HEAD
+    uses: aglabo/ci-platform/.github/workflows/ru-qa-actions-lock.yml@v0.9.2
+||||||| parent of 2e3075a (merge (#48): chore(deps): bump aglabo/ci-platform/.github/workflows/ru-qa-actions-lock.yml)
     uses: aglabo/ci-platform/.github/workflows/ru-qa-actions-lock.yml@615596f3e335f51338fb76c360d3434a346f01d9 # v0.8.1
+=======
+    uses: aglabo/ci-platform/.github/workflows/ru-qa-actions-lock.yml@15743791917d54af0fa216c2da9eaada0e771113 # v0.9.1
+>>>>>>> 2e3075a (merge (#48): chore(deps): bump aglabo/ci-platform/.github/workflows/ru-qa-actions-lock.yml)
