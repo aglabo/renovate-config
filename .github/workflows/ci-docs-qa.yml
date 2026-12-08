@@ -65,18 +65,6 @@ jobs:
     needs: resolve-inputs
     permissions:
       contents: read
-<<<<<<< HEAD
-<<<<<<< HEAD
-    uses: aglabo/ci-platform/.github/workflows/ru-lint-documents.yml@v0.9.2
-||||||| parent of 60686cb (chore(deps): bump aglabo/ci-platform/.github/workflows/ru-lint-documents.yml (#40))
-    uses: aglabo/ci-platform/.github/workflows/ru-lint-documents.yml@v0.8.0
-=======
-    uses: aglabo/ci-platform/.github/workflows/ru-lint-documents.yml@v0.8.1
->>>>>>> 60686cb (chore(deps): bump aglabo/ci-platform/.github/workflows/ru-lint-documents.yml (#40))
-||||||| parent of d2e0492 (merge (#49): chore(deps): bump aglabo/ci-platform/.github/workflows/ru-lint-documents.yml)
-    uses: aglabo/ci-platform/.github/workflows/ru-lint-documents.yml@v0.8.1
-=======
-    uses: aglabo/ci-platform/.github/workflows/ru-lint-documents.yml@v0.9.1
->>>>>>> d2e0492 (merge (#49): chore(deps): bump aglabo/ci-platform/.github/workflows/ru-lint-documents.yml)
+    uses: aglabo/ci-platform/.github/workflows/ru-lint-documents.yml@v0.9.3
     with:
       commit-count: ${{ needs.resolve-inputs.outputs.commit-count }}
