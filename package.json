@@ -32,9 +32,9 @@
     "lint:markdown": "cross-env MSYS='NOGLOB' bash runners/run-markdownlint.sh "
   },
   "devDependencies": {
-    "@commitlint/config-conventional": "^21.2.4"
+    "@commitlint/config-conventional": "^21.3.0"
   },
-  "packageManager": "pnpm@12.21.0",
+  "packageManager": "pnpm@12.26.0",
   "engines": {
     "pnpm": ">=12"
   },
