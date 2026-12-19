@@ -29,7 +29,8 @@
     "npm"
   ],
 
-  // Security updates are managed by Dependabot
+  // Vulnerability alerts and security updates are handled by Dependabot.
+  // Repositories using this preset must enable Dependabot alerts and security updates.
   "vulnerabilityAlerts": {
     "enabled": false,
   },
