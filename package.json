@@ -1,17 +1,22 @@
 {
-  "name": "@aglabo/project-starter-template",
+  "name": "@aglabo/renovate-config",
   "version": "0.0.1",
   "private": true,
-  "description": "Development environment for project-starter-template",
+  "description": "Common Renovate configuration preset for aglabo/atsushifx",
   "keywords": [
-    "template",
-    "starter",
-    "oss",
-    "development"
+    "renovate",
+    "renovate-config",
+    "renovate-preset",
+    "dependencies",
+    "automation"
   ],
+  "homepage": "https://github.com/aglabo/renovate-config#readme",
+  "bugs": {
+    "url": "https://github.com/aglabo/renovate-config/issues"
+  },
   "repository": {
     "type": "git",
-    "url": "https://github.com/atsushifx/project-starter-template.git"
+    "url": "https://github.com/aglabo/renovate-config.git"
   },
   "license": "MIT",
   "author": "atsushifx",
@@ -29,14 +34,17 @@
 
     "lint:spells": "cspell --config .vscode/cspell.json --cache --cache-location .cache/cspell/cSpellCache ",
     "lint:text": "cross-env MSYS='NOGLOB' bash runners/run-textlint.sh ",
-    "lint:markdown": "cross-env MSYS='NOGLOB' bash runners/run-markdownlint.sh "
+    "lint:markdown": "cross-env MSYS='NOGLOB' bash runners/run-markdownlint.sh ",
+    "renovate:validate": "renovate-config-validator --strict --no-global renovate.json5"
   },
   "devDependencies": {
-    "@commitlint/config-conventional": "^21.3.0"
+    "@commitlint/config-conventional": "^21.3.0",
+    "re2": "^1.27.2",
+    "renovate": "^45.43.2"
   },
-  "packageManager": "pnpm@12.26.0",
+  "packageManager": "pnpm@12.30.1",
   "engines": {
     "pnpm": ">=12"
   },
-  "@(#)": "project-starter-template: template for new project development"
+  "@(#)": "renovate-config: common Renovate configuration for aglabo/atsushifx"
 }
