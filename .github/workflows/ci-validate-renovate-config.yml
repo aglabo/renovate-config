@@ -1,7 +1,7 @@
-# src: ./.github/workflows/ci-scan-all.yml
-# @(#) : Caller workflow for all linting and scanning in .github repository
+# src: .github/workflows/ci-validate-renovate-config.yml
+# @(#) : Validate shared Renovate configuration
 #
-# Copyright (c) 2025 atsushifx <https://github.com/atsushifx>
+# Copyright (c) 2025- atsushifx <https://github.com/atsushifx>
 #
 # This software is released under the MIT License.
 # https://opensource.org/licenses/MIT
@@ -12,6 +12,10 @@ on:
   pull_request:
     paths:
       - "renovate.json5"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".github/workflows/ci-validate-renovate-config.yml"
   workflow_dispatch:
 
 concurrency:
@@ -20,6 +24,7 @@ concurrency:
 
 jobs:
   validate:
+    name: Validate Renovate Config
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -32,14 +37,23 @@ jobs:
         with:
           persist-credentials: false
 
+      # Set up pnpm
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6.1.1
+
       # Set up Node.js environment
       - name: Setup Node.js
         uses: actions/setup-node@v7.2.0
         with:
-          node-version: "22"
+          node-version: "24"
+          cache: pnpm
+
+      # Install dependencies
+      - name: Install Dependencies
+        shell: bash
+        run: pnpm install --frozen-lockfile
 
       # Run Renovate config validation
       - name: Validate Renovate Config
         shell: bash
-        run: |
-          npx --yes --package renovate -- renovate-config-validator --strict renovate.json5
+        run: pnpm run renovate:validate

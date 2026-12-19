@@ -22,13 +22,6 @@
       "path": "./cspell/dicts/project.dic",
       "addWords": true,
       "scope": "workspace"
-    },
-    {
-      "name": "test-id-dic",
-      "description": "test-id dictionary",
-      "path": "./cspell/dicts/test-id.dic",
-      "addWords": false,
-      "scope": "workspace"
     }
   ],
   "dictionaries": [
@@ -48,8 +41,7 @@
     // user defined dictionaries
     "user-dic",
     "textlint-dic",
-    "project-dic",
-    "test-id-dic"
+    "project-dic"
   ],
   "useGitignore": true
 }

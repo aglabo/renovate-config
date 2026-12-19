@@ -29,6 +29,13 @@
     "npm"
   ],
 
+  // Vulnerability alerts and security updates are handled by Dependabot.
+  // Repositories using this preset must enable Dependabot alerts and security updates.
+  "vulnerabilityAlerts": {
+    "enabled": false,
+  },
+  "osvVulnerabilityAlerts": false,
+
   // PR creation schedule: every Monday 1am-3am
   "schedule": [
     "after 1am and before 3am on monday",
@@ -46,10 +53,12 @@
   "prHourlyLimit": 5,
   "prConcurrentLimit": 10,
 
-  // Enable updates/rebases outside schedule for security fixes
+    // Allow updates/rebases of existing branches outside schedule
   "updateNotScheduled": true,
 
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "dependencyDashboardApproval": false,
 
   "rebaseWhen": "behind-base-branch",
