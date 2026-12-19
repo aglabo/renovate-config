@@ -29,6 +29,12 @@
     "npm"
   ],
 
+  // Security updates are managed by Dependabot
+  "vulnerabilityAlerts": {
+    "enabled": false,
+  },
+  "osvVulnerabilityAlerts": false,
+
   // PR creation schedule: every Monday 1am-3am
   "schedule": [
     "after 1am and before 3am on monday",
@@ -46,10 +52,12 @@
   "prHourlyLimit": 5,
   "prConcurrentLimit": 10,
 
-  // Enable updates/rebases outside schedule for security fixes
+    // Allow updates/rebases of existing branches outside schedule
   "updateNotScheduled": true,
 
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "dependencyDashboardApproval": false,
 
   "rebaseWhen": "behind-base-branch",
