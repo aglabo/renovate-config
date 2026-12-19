@@ -1,5 +1,5 @@
 # src: .gitignore
-# @(#) : main ignore settings: template
+# @(#) : git ignore basic settings
 #
 # Copyright (c) 2026- atsushifx <https://github.com/atsushifx>
 #
@@ -8,16 +8,21 @@
 
 ## ------------------------------------------------------------
 ##   default: ignore all files
+# ignore all
 *
 
 ## ---------------------------------------------------------------
-##   General
+##   General settings, docuements
 
 ## Basic Documents
 # Allow README, LICENSE, CONTRIBUTING
 !**/README*
 !**/LICENSE*
 !**/CONTRIBUTING*
+
+# Allow version up documents
+!**/CHANGELOG*
+!**/Release-Note*
 
 # Allow .github directories
 !.github/
@@ -26,27 +31,29 @@
 # Allow editorconfig
 !**/.editorconfig
 
-# Allow settings
-!**/settings.json
-
-
 ## Root configs
+# allow on ext
+!*.json
+!*.jsonc
+!*.yaml
+!*.yml
+!*rc
+!*spec
+
+# renovate preset of this repository
+!/renovate.json5
+
+# allow pnpm packages
 !**/package.json
 !**/pnpm-lock.yaml
-!**/renovate.json
-!**/lefthook.yml
-!**/dprint.jsonc
-!**/.shellspec
-!**/.mcp.json
-!/tsconfig.json
-!/vitest.config.ts
-!**/CHANGELOG.*
-!**/Release-Note.*
 
-## Project directories
+# allow shell settings
+!**/.shellspec
+
+## Project general directories, configs, scripts
 # config files
 !configs/
-!configs/**
+!configs/**/
 !configs/**/*.json
 !configs/**/*.yml
 !configs/**/*.yaml
@@ -55,15 +62,22 @@
 !configs/**/*.js
 !configs/**/*.mjs
 
-# runners & scripts
+# shared base configs (copy source for derived repos)
+!/base/
+!/base/**
+
+## Scripts
+# runners (for pnpm scripts)
 !/runners
-!/runners/**
+!/runners/**/
 !/runners/**/*.sh
+!/runners/**/*.ts
+
+# scripts (develop environment, ...)
 !/scripts
-!/scripts/**
+!/scripts/**/
 !/scripts/**/*.sh
 !/scripts/**/*.ts
-
 
 # Documents
 !/docs/
@@ -73,49 +87,41 @@
 
 
 ## AI Agents
-# General
+# AI Agents general
 !**/AGENT.md
-
-# claude code
 !**/CLAUDE*.md
 
 # allowlist details: .claude/.gitignore
 !.claude/
-!.claude/agents/
-!.claude/agents/**
-!.claude/rules/
-!.claude/rules/**
-!.claude/commands/
-!.claude/commands/**
+!.claude/**/
+!.claude/**/*.md
 
 ##  Editor
 #   VSCode
 !.vscode/
+!.vscode/**/
 !.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
 !.vscode/*.code-snippets
+
+
+# cspell settings, dictionaries
 !.vscode/cspell*
-!.vscode/cspell*/**
+!.vscode/cspell*/**/
+!.vscode/cspell*/**/*.dic
 
 ## ----------------------------------------------------------------
 ##   Project Specific
 
-## source
-!src/
-!src/**/
-!src/**/*.ts
-!shared/
-!shared/**
-!shared/**/*.ts
-
-# dictionaries (yaml source + generated txt)
-!/dict/
-!/dict/**
-
 ## ---------------------------------------------------------------
-##  Allow Ignore
+##   Allow settings/ignore
+
+
+# Allow settings
+!**/settings.json
+**/*.local.*
 
 # allow all gitignore
 !**/.gitignore
@@ -164,29 +170,18 @@ thumbs.db
 **/*api-key*
 **/*api_key*
 
-#   temporary directories
+# temporary directories
 **/temp
 **/tmp
 
-#   node
+# node
 **/node_modules/
+**/dist/
 **/.pnpm-store/
 
 # Beads / Dolt files (added by bd init)
-!beads/
-!beads/**/SKILL.md
-
-.dolt/
-*.db
-.beads-credential-key
-.beads/proxieddb/
-*.gate.lock*
-
-
-
-## ---------------------------------------------------------------
-##   Allow ignore
-
-# allow all gitignore
-!**/.gitignore
-!**/*ignore
+!.beads/
+!.beads/**/
+!.beads/config.yaml
+!.beads/issues.jsonl
+!.beads/**/SKILL.md
