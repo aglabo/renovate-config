@@ -34,14 +34,12 @@
 ## Root configs
 # allow on ext
 !*.json
+!*.json5
 !*.jsonc
 !*.yaml
 !*.yml
 !*rc
 !*spec
-
-# renovate preset of this repository
-!/renovate.json5
 
 # allow pnpm packages
 !**/package.json
