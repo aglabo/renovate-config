@@ -1,5 +1,6 @@
 <!-- textlint-disable ja-technical-writing/ja-no-mixed-period -->
-<!-- markdownlint-disable-next-line first-line-heading
+<!-- markdownlint-disable first-line-heading -->
+
 [English](README.md) | 日本語
 
 <!-- textlint-enable -->
