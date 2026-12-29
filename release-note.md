@@ -43,7 +43,22 @@ The preset now decides whether to pin an action based on the path of the file th
 Do the following in each repository that uses this preset.
 
 1. Enable Dependabot alerts and Dependabot security updates.
-2. If you want to keep pinning workflow actions to a SHA, set `pinDigests` in your repository settings.
+2. If you want to keep pinning workflow actions to a SHA, add the package rule below to your repository settings.
+   A top-level `pinDigests: true` does not work, because the package rule in the preset overrides it.
+
+   ```json
+   {
+     "extends": ["github>aglabo/renovate-config"],
+     "packageRules": [
+       {
+         "matchManagers": ["github-actions"],
+         "matchFileNames": [".github/workflows/**"],
+         "pinDigests": true
+       }
+     ]
+   }
+   ```
+
    SHAs that are already pinned do not go back to tags automatically.
 
 You do not need to change `extends`. Keep using `github>aglabo/renovate-config`.
