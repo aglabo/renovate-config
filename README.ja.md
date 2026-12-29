@@ -1,3 +1,10 @@
+<!-- textlint-disable ja-technical-writing/ja-no-mixed-period -->
+<!-- markdownlint-disable first-line-heading -->
+
+[English](README.md) | 日本語
+
+<!-- textlint-enable -->
+
 # Common Renovate configuration for aglabo/atsushifx
 
 ## About
@@ -16,6 +23,9 @@ GitHub Organization 全体で有効化したい Renovate の設定をまとめ�
 
 `github>aglabo/renovate-config` を指定すると、`default.json` を経由して `default.json5` の設定が適用されます。
 
+タグ固定 (`github>aglabo/renovate-config#v0.1.0` など) には対応していません。
+タグを指定しても、`default.json5` は main ブランチから読み込まれます。
+
 ## Files
 
 | ファイル        | 役割                                                   |
@@ -33,18 +43,24 @@ GitHub Organization 全体で有効化したい Renovate の設定をまとめ�
 - [config:recommended](https://docs.renovatebot.com/presets-config/#configrecommended) を有効化
 - `:label(renovate)` ですべての PR に `renovate` ラベルを付与
 
+### enabledManagers
+
+- 更新の対象は `github-actions` と `npm`
+
 ### schedule
 
 - Timezone: Asia/Tokyo
-- 毎週月曜日の 1時から 3時までに PR が作成される
-- 毎週月曜日の 3時から 6時までに PR がマージされる
+- PR の作成は、毎週月曜日の 1時から 3時まで
+- PR の automerge は、毎週月曜日の 3時から 6時まで
+- lock file の更新 (`lockFileMaintenance`) は、毎週月曜日の 3時より前
 - PR の作成数は 1 時間に 5 件、同時に開くのは 10 件までに制限する
 - 既存の PR の rebase や更新は、スケジュール外でも行う
 
 ### packageRules
 
-- major, minor, patch, pin に応じてラベルを付与する
-- minor, patch, pin の場合は automerge を有効化する
+- major, minor, patch, pin に応じて `update: <type>` ラベルを付与する
+- major は automerge しない。リリース後 7日の経過を確認し、Dependency Dashboard で承認すると PR を作成する
+- minor, patch, pin は automerge を有効化する
 - patch はリリース後 3日、minor はリリース後 5日の経過を確認する
 - GitHub Actions の digest pinning (コミット SHA での固定) は、参照元のファイルパスで切り替える
   - composite action (任意のディレクトリの `action.yml` / `action.yaml`) と `.github/actions/**`: 固定する
@@ -60,3 +76,14 @@ GitHub Organization 全体で有効化したい Renovate の設定をまとめ�
 ### other
 
 - dependencyDashboard の有効化
+- base ブランチより遅れた PR は rebase する (`rebaseWhen: behind-base-branch`)
+- バージョンを戻す必要がある場合は、rollback PR を作成する (`rollbackPrs`)
+
+## ChangeLog
+
+変更履歴は [ChangeLog.md](ChangeLog.md) を参照してください。
+v0.0.1 から移行する場合は、[リリースノートの Migration](release-note.md#migration) を参照してください。
+
+## License
+
+[MIT License](LICENSE)
