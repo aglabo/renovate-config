@@ -18,33 +18,39 @@ breaking: true
 
 ## renovate-config v0.1.0 - 2026-12-30
 
-v0.1.0 changes the structure and the update policy of the shared Renovate preset.
-You need to take action in repositories that use this preset. See [Migration](#migration).
+v0.1.0 changes the files and the update rules of this shared Renovate preset.
+If you use this preset, you need to update your repository. See [Migration](#migration).
 
 ## Highlights
 
-### Preset structure
-
-We added `default.json` as the entry point, and renamed the main settings file from `renovate.json5` to `default.json5`.
-
 ### Security updates
 
-Renovate vulnerability alerts are now disabled. Dependabot handles security updates.
+Dependabot now does security updates. Renovate vulnerability alerts are off.
+If you do not turn on Dependabot, you will not get security update PRs.
 
-### GitHub Actions digest pinning
+### SHA pinning for GitHub Actions
 
-The preset now decides whether to pin an action based on the path of the file that uses it.
+The file that uses an action now decides if the action is pinned to a SHA.
 
-- Actions used in composite actions are pinned to a SHA.
-- Actions used in workflows are not pinned.
+| File that uses the action                                             | v0.0.1                     | v0.1.0     |
+| --------------------------------------------------------------------- | -------------------------- | ---------- |
+| Composite action (`action.yml` / `action.yaml`, `.github/actions/**`) | Pinned, except `actions/*` | All pinned |
+| Workflow (`.github/workflows/**`)                                     | Pinned, except `actions/*` | Not pinned |
+
+In composite actions, a pinned SHA has a full version tag comment, such as `# v1.2.3`.
+
+### Preset files
+
+We added `default.json` as the entry point.
+We renamed the main settings file from `renovate.json5` to `default.json5`.
 
 ## Migration
 
-Do the following in each repository that uses this preset.
+Do these steps in each repository that uses this preset.
 
-1. Enable Dependabot alerts and Dependabot security updates.
-2. If you want to keep pinning workflow actions to a SHA, add the package rule below to your repository settings.
-   A top-level `pinDigests: true` does not work, because the package rule in the preset overrides it.
+1. Turn on Dependabot alerts and Dependabot security updates.
+2. To keep pinning workflow actions to a SHA, add this rule to your repository settings.
+   Do not use a top-level `pinDigests: true`. The rule in the preset overrides it.
 
    ```json
    {
@@ -59,11 +65,13 @@ Do the following in each repository that uses this preset.
    }
    ```
 
-   SHAs that are already pinned do not go back to tags automatically.
+   SHAs that are already pinned do not change back to tags by themselves.
 
-You do not need to change `extends`. Keep using `github>aglabo/renovate-config`.
+3. If your `extends` names `renovate.json5`, change it to `github>aglabo/renovate-config`.
+
+If you already use `github>aglabo/renovate-config`, you do not need to change `extends`.
 
 ## Known Limitations
 
-Pinning the preset to a tag (`#v0.1.0`) is not supported.
-Even if you specify a tag, the main settings are read from the main branch.
+You cannot pin this preset to a tag, such as `#v0.1.0`.
+Even with a tag, Renovate reads the main settings from the main branch.
