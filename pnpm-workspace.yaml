@@ -3,3 +3,9 @@ allowBuilds:
   dtrace-provider: true
   protobufjs: true
   re2: true
+
+# Dependabot security fixes for transitive dependencies of renovate.
+# Remove each entry once the parent package depends on a patched version.
+overrides:
+  "@yarnpkg/core>tar": ^8.1.12
+  "cacache>glob": ^14.0.9 # also drops minimatch 10.x
