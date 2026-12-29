@@ -22,11 +22,14 @@ summary:
 
 - Add the preset entry `default.json`, which extends `default.json5` (renamed from `renovate.json5`), and make `renovate.json` extend the shared preset.
 - [**breaking**] Disable Renovate `vulnerabilityAlerts` and `osvVulnerabilityAlerts`. Repositories using the preset must enable Dependabot alerts and security updates.
-- [**breaking**] Switch GitHub Actions digest pinning by file path. Composite actions are pinned with a full version tag comment, and `.github/workflows/**` is no longer pinned.
+- [**breaking**] Switch GitHub Actions digest pinning by file path. Composite actions are pinned with a full version tag comment, and `.github/workflows/**` is no longer pinned. To keep pinning workflow actions, add a `packageRules` entry (a top-level `pinDigests: true` does not work). SHAs that are already pinned do not go back to tags automatically.
 - Convert `dependencyDashboard` to the object form.
 - Add the declarative argument parser, path, and temporary file libraries, and rework the runners to share argument parsing and config resolution.
-- Add the outgoing secret scan mode to `run-betterleaks.sh`.
+- Add the outgoing secret scan mode (`--outgoing <remote>`) to `run-betterleaks.sh`, and accept multiple filesystem targets.
+- Replace the `--verbose` option that `run-betterleaks.sh` passes to betterleaks with `--exit-code=1`.
+- Reject file paths that contain `{` in `run-textlint.sh`.
 - Migrate the actionlint runner from jactionlint to arbitre.
+- Add the `pnpm run renovate:validate` script.
 
 ### Bug Fixes
 
@@ -35,6 +38,9 @@ summary:
 ### Documentation
 
 - Document the preset files, the digest pinning rules, the PR rate limits, and the Dependabot requirement in the README.
+- Add the English `README.md`.
+- Rewrite `release-note.md` in English with migration steps and known limitations.
+- Note that pinning the preset to a tag (such as `#v0.1.0`) is not supported, because `default.json5` is read from the main branch.
 
 ### Refactor
 
@@ -44,10 +50,11 @@ summary:
 
 - Bump the `aglabo/ci-platform` reusable workflows to v0.10.0.
 - Rename the Renovate config validator workflow to `ci-validate-renovate-config.yml`, and run `pnpm run renovate:validate` on Node.js 24.
+- Bump `actions/setup-node` to v7.2.0, and add `pnpm/action-setup` v6.1.1.
 
 ### Config
 
-- Add pre-push hooks and secret, document, and actions-lock checks to `lefthook.yml`.
+- Add pre-push hooks and secret, document, and actions-lock checks to `lefthook.yml`. This requires lefthook 2.2.4 or later and the `gh actions-lock` extension.
 - Limit Dependabot to security updates, and add the npm ecosystem.
 - Add the shfmt plugin to dprint, and update `.editorconfig`, `.gitignore`, `.textlintignore`, and the cspell dictionaries.
 - Add the `revert` commit type to commitlint.
