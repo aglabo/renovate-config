@@ -1,9 +1,10 @@
 ---
 title: "CHANGELOG"
-description: "ChangeLog: 0.0.1"
-version: "0.0.1"
-date: "2026-11-22"
+description: "ChangeLog: 0.1.0"
+version: "0.1.0"
+date: "2026-12-30"
 summary:
+  - "0.1.0: Add the default.json preset entry, delegate security updates to Dependabot, switch digest pinning by file path, and rework the runner libraries"
   - "0.0.1: Initial release of the shared Renovate preset, migration to renovate.json5 and aglabo/ci-platform workflows, repository config and commit-message tooling"
 ---
 
@@ -14,6 +15,50 @@ summary:
 <!-- markdownlint-disable line-length -->
 
 ## CHANGELOG
+
+## 0.1.0 - 2026-12-30
+
+### Features
+
+- Add the preset entry `default.json`, which extends `default.json5` (renamed from `renovate.json5`), and make `renovate.json` extend the shared preset.
+- [**breaking**] Disable Renovate `vulnerabilityAlerts` and `osvVulnerabilityAlerts`. Repositories using the preset must enable Dependabot alerts and security updates.
+- [**breaking**] Switch GitHub Actions digest pinning by file path. Composite actions are pinned with a full version tag comment, and `.github/workflows/**` is no longer pinned.
+- Convert `dependencyDashboard` to the object form.
+- Add the declarative argument parser, path, and temporary file libraries, and rework the runners to share argument parsing and config resolution.
+- Add the outgoing secret scan mode to `run-betterleaks.sh`.
+- Migrate the actionlint runner from jactionlint to arbitre.
+
+### Bug Fixes
+
+- Accept brace and bracket globs in the runner file list.
+
+### Documentation
+
+- Document the preset files, the digest pinning rules, the PR rate limits, and the Dependabot requirement in the README.
+
+### Refactor
+
+- Link `scripts/libs` to `runners/libs` and extract shared helpers in the scripts.
+
+### CI
+
+- Bump the `aglabo/ci-platform` reusable workflows to v0.10.0.
+- Rename the Renovate config validator workflow to `ci-validate-renovate-config.yml`, and run `pnpm run renovate:validate` on Node.js 24.
+
+### Config
+
+- Add pre-push hooks and secret, document, and actions-lock checks to `lefthook.yml`.
+- Limit Dependabot to security updates, and add the npm ecosystem.
+- Add the shfmt plugin to dprint, and update `.editorconfig`, `.gitignore`, `.textlintignore`, and the cspell dictionaries.
+- Add the `revert` commit type to commitlint.
+
+### Security
+
+- Override the transitive `tar` and `glob` versions of `renovate`.
+
+### Chore
+
+- Rename the package to `@aglabo/renovate-config`, add `renovate` and `re2` as devDependencies, and bump pnpm to 12.31.0.
 
 ## 0.0.1 - 2026-11-22
 
