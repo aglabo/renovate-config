@@ -14,11 +14,24 @@ GitHub Organization 全体で有効化したい Renovate の設定をまとめ�
 }
 ```
 
+`github>aglabo/renovate-config` を指定すると、`default.json` を経由して `default.json5` の設定が適用されます。
+
+## Files
+
+| ファイル        | 役割                                                   |
+| --------------- | ------------------------------------------------------ |
+| `default.json`  | 共有プリセットの入口。`default.json5` を参照する       |
+| `default.json5` | 設定本体。設定を変更する場合は、このファイルを編集する |
+| `renovate.json` | このリポジトリ自身の設定。共有プリセットを参照する     |
+
+`pnpm run renovate:validate` で、上記の 3 ファイルを検証できます。
+
 ## Configuration
 
 ### extends
 
-- [config:recommended](https://docs.renovatebot.com/presets-config/#configrecommended) のみ有効化
+- [config:recommended](https://docs.renovatebot.com/presets-config/#configrecommended) を有効化
+- `:label(renovate)` ですべての PR に `renovate` ラベルを付与
 
 ### schedule
 
@@ -33,7 +46,10 @@ GitHub Organization 全体で有効化したい Renovate の設定をまとめ�
 - major, minor, patch, pin に応じてラベルを付与する
 - minor, patch, pin の場合は automerge を有効化する
 - patch はリリース後 3日、minor はリリース後 5日の経過を確認する
-- GitHub Actions は、`actions/` 配下ではないものは、SHA256 のハッシュ値を指定する
+- GitHub Actions の digest pinning (コミット SHA での固定) は、参照元のファイルパスで切り替える
+  - composite action (任意のディレクトリの `action.yml` / `action.yaml`) と `.github/actions/**`: 固定する
+  - `.github/workflows/**`: 固定しない
+- composite action で SHA 固定した action は、コメントをフルバージョンタグ (`# v1.2.3`) にそろえる
 
 ### security
 

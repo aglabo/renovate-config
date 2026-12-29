@@ -1,4 +1,4 @@
-// src: renovate.json5
+// src: default.json5
 // @(#) : Renovate configuration for aglabo/atsushifx
 //
 // Copyright (c) 2026- atsushifx <http://github.com/atsushifx>
@@ -103,17 +103,30 @@
       "automerge": true,
     },
 
-    // GitHub Actions: pin digest (SHA256) for all actions except actions/* namespace
-    // Step 1: enable pinDigests for all GitHub Actions
+    // GitHub Actions: switch digest pinning by file path
+    // Step 1: enable pinDigests for actions used in composite actions (any directory)
+    // NOTE: keep this rule before Step 2, so that workflow files are never pinned
     {
       "matchManagers": ["github-actions"],
+      "matchFileNames": ["**/action.yml", "**/action.yaml", ".github/actions/**"],
       "pinDigests": true,
     },
-    // Step 2: disable pinDigests for actions/* (official actions are managed by tags)
+    // Full version tag in the comment next to the SHA, e.g. "@<sha> # v1.2.3"
+    // Same settings as helpers:pinGitHubActionDigestsToSemver, limited to composite actions
+    // matchCurrentValue: leave branch refs (e.g. @main) as they are
     {
       "matchManagers": ["github-actions"],
-      "matchPackageNames": ["/^actions\\//"],
-      "pinDigests": false,
+      "matchDepTypes": ["action"],
+      "matchFileNames": ["**/action.yml", "**/action.yaml", ".github/actions/**"],
+      "matchCurrentValue": "/^v?\\d+(\\.\\d+\\.\\d+)?$/",
+      "extractVersion": "^(?<version>v?\\d+\\.\\d+\\.\\d+)$",
+      "versioning": "regex:^v?(?<major>\\d+)(\\.(?<minor>\\d+)\\.(?<patch>\\d+))?$",
+    },
+    // Step 2: disable pinDigests for .github/workflows/** (managed by tags)
+    {
+      "matchManagers": ["github-actions"],
+      "matchFileNames": [".github/workflows/**"],
+      "pinDigests": false
     },
   ],
 }

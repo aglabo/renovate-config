@@ -11,7 +11,9 @@ name: Renovate Config Validator
 on:
   pull_request:
     paths:
-      - "renovate.json5"
+      - "default.json5"
+      - "default.json"
+      - "renovate.json"
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"

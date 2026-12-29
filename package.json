@@ -35,7 +35,7 @@
     "lint:spells": "cspell --config .vscode/cspell.json --cache --cache-location .cache/cspell/cSpellCache ",
     "lint:text": "cross-env MSYS='NOGLOB' bash runners/run-textlint.sh ",
     "lint:markdown": "cross-env MSYS='NOGLOB' bash runners/run-markdownlint.sh ",
-    "renovate:validate": "renovate-config-validator --strict --no-global renovate.json5"
+    "renovate:validate": "renovate-config-validator --strict --no-global default.json5 default.json renovate.json"
   },
   "devDependencies": {
     "@commitlint/config-conventional": "^21.3.0",
